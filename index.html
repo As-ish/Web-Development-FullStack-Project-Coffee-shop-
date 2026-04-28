@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ardor Coffee — Craft. Cup. Communit.</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Ardor<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme-toggle" aria-label="Toggle dark mode">
+      <span class="icon-sun">☀️</span>
+      <span class="icon-moon">🌙</span>
+    </button>
+    <button id="login-btn" class="btn-login-nav" aria-label="Login">
+      <span class="login-text">Login</span>
+      <span class="user-icon" style="display:none;">👤</span>
+    </button>
+    <button id="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div id="mobile-nav">
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#menu" class="mobile-nav-link">Menu</a>
+    <a href="#gallery" class="mobile-nav-link">Gallery</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-text-col">
+      <div class="hero-eyebrow">Specialty Coffee Co.</div>
+      <h1 class="hero-title">
+        Every cup tells<br>
+        <em>a story.</em>
+      </h1>
+      <p class="hero-desc">
+        Single-origin beans, roasted in-house, brewed with obsessive care.
+        Come find your ritual at Ardor.
+      </p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-gold">Explore Menu</a>
+        <a href="#about" class="btn btn-outline" style="color:var(--cream);border-color:rgba(245,237,224,0.3);">Our
+          Story</a>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-item"><span>12+</span>
+          <p>Origins</p>
+        </div>
+        <div class="hero-stat-item"><span>30k</span>
+          <p>Happy cups</p>
+        </div>
+        <div class="hero-stat-item"><span>8yr</span>
+          <p>In business</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-col">
+      <!-- Rich SVG coffee scene -->
+      <svg class="hero-visual" viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="bg-g" cx="50%" cy="60%" r="70%">
+            <stop offset="0%" stop-color="#6b3a2a" />
+            <stop offset="100%" stop-color="#1a0f0a" />
+          </radialGradient>
+          <radialGradient id="cup-g" cx="40%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#f5ede0" />
+            <stop offset="100%" stop-color="#c8a882" />
+          </radialGradient>
+          <radialGradient id="coffee-g" cx="50%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#6b3a2a" />
+            <stop offset="100%" stop-color="#1a0f0a" />
+          </radialGradient>
+          <filter id="blur-sm">
+            <feGaussianBlur stdDeviation="3" />
+          </filter>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <rect width="600" height="900" fill="url(#bg-g)" />
+
+        <!-- Table surface -->
+        <ellipse cx="300" cy="680" rx="260" ry="40" fill="#2d1408" opacity="0.8" />
+        <rect x="60" y="680" width="480" height="220" fill="#2d1408" rx="0" />
+
+        <!-- Saucer -->
+        <ellipse cx="300" cy="640" rx="120" ry="20" fill="#c8a882" />
+        <ellipse cx="300" cy="638" rx="115" ry="17" fill="#e0c8a0" />
+
+        <!-- Cup body -->
+        <path d="M220 500 Q200 640 260 650 L340 650 Q400 640 380 500 Z" fill="url(#cup-g)" />
+        <!-- Cup rim -->
+        <ellipse cx="300" cy="500" rx="80" ry="12" fill="#e8d5bb" />
+        <!-- Coffee surface -->
+        <ellipse cx="300" cy="501" rx="72" ry="10" fill="url(#coffee-g)" />
+        <!-- Foam ring -->
+        <ellipse cx="300" cy="501" rx="72" ry="10" fill="none" stroke="#c8a882" stroke-width="4" opacity="0.5" />
+
+        <!-- Latte art - simple leaf -->
+        <ellipse cx="300" cy="503" rx="30" ry="5" fill="#c8a882" opacity="0.5" transform="rotate(-20,300,503)" />
+        <line x1="285" y1="499" x2="315" y2="507" stroke="#c8a882" stroke-width="1.5" opacity="0.6" />
+
+        <!-- Handle -->
+        <path d="M380 540 Q430 560 420 600 Q410 630 370 625" fill="none" stroke="#d4b896" stroke-width="14"
+          stroke-linecap="round" />
+        <path d="M380 540 Q430 560 420 600 Q410 630 370 625" fill="none" stroke="#e8d5bb" stroke-width="8"
+          stroke-linecap="round" />
+
+        <!-- Steam wisps -->
+        <g opacity="0.4">
+          <path d="M270 490 Q265 470 272 450 Q279 430 274 410" fill="none" stroke="#f5ede0" stroke-width="2.5"
+            stroke-linecap="round">
+            <animateTransform attributeName="transform" type="translate" values="0,0;3,-8;0,-16;-3,-24;0,-32" dur="3s"
+              repeatCount="indefinite" calcMode="linear" />
+            <animate attributeName="opacity" values="0.5;0.4;0.3;0.15;0" dur="3s" repeatCount="indefinite" />
+          </path>
+          <path d="M300 485 Q296 462 303 440 Q310 418 305 396" fill="none" stroke="#f5ede0" stroke-width="2.5"
+            stroke-linecap="round">
+            <animateTransform attributeName="transform" type="translate" values="0,0;-3,-8;0,-16;3,-24;0,-32" dur="3.5s"
+              repeatCount="indefinite" calcMode="linear" begin="-1s" />
+            <animate attributeName="opacity" values="0.5;0.4;0.3;0.15;0" dur="3.5s" repeatCount="indefinite"
+              begin="-1s" />
+          </path>
+          <path d="M330 490 Q325 467 332 444 Q339 421 334 398" fill="none" stroke="#f5ede0" stroke-width="2.5"
+            stroke-linecap="round">
+            <animateTransform attributeName="transform" type="translate" values="0,0;3,-8;0,-16;-3,-24;0,-32" dur="2.8s"
+              repeatCount="indefinite" calcMode="linear" begin="-0.5s" />
+            <animate attributeName="opacity" values="0.5;0.4;0.3;0.15;0" dur="2.8s" repeatCount="indefinite"
+              begin="-0.5s" />
+          </path>
+        </g>
+
+        <!-- Coffee beans scattered -->
+        <g fill="#3b1f10" opacity="0.6">
+          <ellipse cx="160" cy="680" rx="15" ry="9" transform="rotate(-30,160,680)" />
+          <ellipse cx="440" cy="675" rx="12" ry="7" transform="rotate(20,440,675)" />
+          <ellipse cx="180" cy="700" rx="10" ry="6" transform="rotate(45,180,700)" />
+          <ellipse cx="420" cy="695" rx="14" ry="8" transform="rotate(-15,420,695)" />
+          <ellipse cx="200" cy="720" rx="11" ry="6.5" transform="rotate(10,200,720)" />
+          <ellipse cx="400" cy="715" rx="10" ry="6" transform="rotate(-40,400,715)" />
+        </g>
+        <!-- Bean center lines -->
+        <g stroke="#2d1408" stroke-width="1" opacity="0.5">
+          <line x1="152" y1="677" x2="168" y2="683" transform="rotate(-30,160,680)" />
+          <line x1="432" y1="672" x2="448" y2="678" transform="rotate(20,440,675)" />
+        </g>
+
+        <!-- Spoon -->
+        <ellipse cx="380" cy="660" rx="14" ry="8" fill="#c8a882" transform="rotate(-30,380,660)" />
+        <rect x="392" y="648" width="4" height="50" rx="2" fill="#c8a882" transform="rotate(-30,392,648)" />
+
+        <!-- Ambient light glow -->
+        <ellipse cx="300" cy="500" rx="100" ry="60" fill="#d4a853" opacity="0.06" filter="url(#blur-sm)" />
+
+        <!-- Top decorative elements -->
+        <circle cx="80" cy="100" r="60" fill="#3b1f10" opacity="0.3" />
+        <circle cx="520" cy="150" r="45" fill="#3b1f10" opacity="0.2" />
+        <circle cx="100" cy="820" r="80" fill="#3b1f10" opacity="0.2" />
+      </svg>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="about-visual reveal">
+      <div class="about-img-frame">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="ag" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#c07b3a" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#1a0f0a" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#ag)" />
+          <!-- Stylised pour-over -->
+          <polygon points="80,80 220,80 180,200 120,200" fill="#c07b3a" opacity="0.3" />
+          <rect x="120" y="200" width="60" height="120" rx="4" fill="#c07b3a" opacity="0.2" />
+          <ellipse cx="150" cy="80" rx="70" ry="15" fill="#d4a853" opacity="0.25" />
+          <rect x="140" y="320" width="20" height="40" rx="4" fill="#c07b3a" opacity="0.2" />
+          <!-- concentric rings -->
+          <circle cx="150" cy="340" r="40" fill="none" stroke="#c07b3a" stroke-width="1" opacity="0.2" />
+          <circle cx="150" cy="340" r="60" fill="none" stroke="#c07b3a" stroke-width="1" opacity="0.1" />
+          <circle cx="150" cy="340" r="80" fill="none" stroke="#c07b3a" stroke-width="1" opacity="0.05" />
+          <!-- drops -->
+          <circle cx="150" cy="215" r="5" fill="#d4a853" opacity="0.4" />
+          <circle cx="150" cy="232" r="3" fill="#d4a853" opacity="0.25" />
+          <circle cx="150" cy="244" r="2" fill="#d4a853" opacity="0.15" />
+        </svg>
+      </div>
+      <div class="about-badge">
+        <strong>8</strong>
+        <span>Years<br>of craft</span>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-label reveal">Our Story</div>
+      <h2 class="section-title reveal reveal-delay-1">Born from a love<br>of the perfect cup.</h2>
+      <p class="reveal reveal-delay-2">
+        Ardor started in 2016 as a small coffee roasting shop with just one Probat machine and a clear focus on quality.
+      </p>
+      <p class="reveal reveal-delay-2">
+        We source our coffee directly from family farms in Ethiopia, Colombia, Guatemala, and Sumatra, building real and
+        fair relationships with the farmers.
+      </p>
+      <p class="reveal reveal-delay-2">
+        Every cup we serve is not just coffee — it’s care, trust, and great taste.
+      </p>
+      <div class="about-pillars reveal reveal-delay-3">
+        <div class="about-pillar">
+          <h4>Direct Trade</h4>
+          <p>We pay above Fair Trade minimums, always.</p>
+        </div>
+        <div class="about-pillar">
+          <h4>Fresh Roasted</h4>
+          <p>Beans roasted within 48 hrs of your order.</p>
+        </div>
+        <div class="about-pillar">
+          <h4>Zero Waste</h4>
+          <p>Grounds become garden compost weekly.</p>
+        </div>
+        <div class="about-pillar">
+          <h4>Community</h4>
+          <p>Monthly cupping sessions, open to all.</p>
+        </div>
+      </div>
+      <a href="#menu" class="btn btn-primary reveal reveal-delay-4">See Our Menu</a>
+    </div>
+  </section>
+
+  <!-- ── MENU ── -->
+  <section id="menu">
+    <div class="menu-header">
+      <div class="section-label reveal">What We Brew</div>
+      <h2 class="section-title reveal reveal-delay-1">Our Menu</h2>
+      <div class="menu-filters reveal reveal-delay-2" role="group" aria-label="Filter menu">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="hot">☕ Hot</button>
+        <button class="filter-btn" data-filter="cold">🧊 Cold</button>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      <!-- HOT items -->
+      <div class="menu-card" data-category="hot">
+        <div class="menu-card-visual hot">☕<span class="menu-card-badge hot">Hot</span></div>
+        <div class="menu-card-body">
+          <h3>Signature Espresso</h3>
+          <p>Double shot of our house blend, rich with dark chocolate and dried cherry notes.</p>
+          <div class="menu-card-footer">
+            <div class="menu-price"><sup>$</sup>3.50</div>
+            <button class="add-to-cart btn" data-name="Signature Espresso" data-price="3.50">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="hot">
+        <div class="menu-card-visual hot" style="background:linear-gradient(135deg,#4a2510,#8b5030)">🌿<span
+            class="menu-card-badge hot">Hot</span></div>
+        <div class="menu-card-body">
+          <h3>Oat Milk Latte</h3>
+          <p>Silky oat milk steamed with precision, poured over a double ristretto.</p>
+          <div class="menu-card-footer">
+            <div class="menu-price"><sup>$</sup>5.50</div>
+            <button class="add-to-cart btn" data-name="Oat Milk Latte" data-price="5.50">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="hot">
+        <div class="menu-card-visual hot" style="background:linear-gradient(135deg,#2d1a08,#5a3510)">🍵<span
+            class="menu-card-badge hot">Hot</span></div>
+        <div class="menu-card-body">
+          <h3>Pour Over</h3>
+          <p>Single-origin Ethiopian Yirgacheffe, brewed to order with floral, citrus notes.</p>
+          <div class="menu-card-footer">
+            <div class="menu-price"><sup>$</sup>6.00</div>
+            <button class="add-to-cart btn" data-name="Pour Over" data-price="6.00">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="hot">
+        <div class="menu-card-visual hot" style="background:linear-gradient(135deg,#3a1505,#703020)">🫖<span
+            class="menu-card-badge hot">Hot</span></div>
+        <div class="menu-card-body">
+          <h3>Spiced Cortado</h3>
+          <p>Espresso balanced with warm steamed milk, a touch of cardamom and cinnamon.</p>
+          <div class="menu-card-footer">
+            <div class="menu-price"><sup>$</sup>4.75</div>
+            <button class="add-to-cart btn" data-name="Spiced Cortado" data-price="4.75">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <!-- COLD items -->
+      <div class="menu-card" data-category="cold">
+        <div class="menu-card-visual cold">🧊<span class="menu-card-badge cold">Cold</span></div>
+        <div class="menu-card-body">
+          <h3>Cold Brew Reserve</h3>
+          <p>18-hour steep, Guatemala single-origin. Smooth, low-acid, and dangerously refreshing.</p>
+          <div class="menu-card-footer">
+            <div class="menu-price"><sup>$</sup>5.00</div>
+            <button class="add-to-cart btn" data-name="Cold Brew Reserve" data-price="5.00">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="cold">
+        <div class="menu-card-visual cold" style="background:linear-gradient(135deg,#1a2a3b,#2a5a8b)">🥛<span
+            class="menu-card-badge cold">Cold</span></div>
+        <div class="menu-card-body">
+          <h3>Iced Vanilla Latte</h3>
+          <p>House-made vanilla syrup, cold whole milk, over ice with a fresh espresso pull.</p>
+          <div class="menu-card-footer">
+            <div class="menu-price"><sup>$</sup>6.25</div>
+            <button class="add-to-cart btn" data-name="Iced Vanilla Latte" data-price="6.25">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="cold">
+        <div class="menu-card-visual cold" style="background:linear-gradient(135deg,#0a1a2a,#1a3060)">✨<span
+            class="menu-card-badge cold">Cold</span></div>
+        <div class="menu-card-body">
+          <h3>Nitro Foam Flat White</h3>
+          <p>Cold brew on nitro tap, topped with a cascading microfoam cloud. A showstopper.</p>
+          <div class="menu-card-footer">
+            <div class="menu-price"><sup>$</sup>7.00</div>
+            <button class="add-to-cart btn" data-name="Nitro Foam Flat White" data-price="7.00">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-category="cold">
+        <div class="menu-card-visual cold" style="background:linear-gradient(135deg,#1a0a2a,#3a1a5a)">🍑<span
+            class="menu-card-badge cold">Cold</span></div>
+        <div class="menu-card-body">
+          <h3>Peach Cold Brew</h3>
+          <p>Cold brew infused with white peach, topped with sparkling water and a peach slice.</p>
+          <div class="menu-card-footer">
+            <div class="menu-price"><sup>$</sup>6.50</div>
+            <button class="add-to-cart btn" data-name="Peach Cold Brew" data-price="6.50">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section id="gallery">
+    <div class="gallery-header">
+      <div class="section-label">Visual Story</div>
+      <h2 class="section-title">Life at Ardor</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <div class="gallery-visual g1">☕</div>
+        <div class="gallery-overlay">
+          <div class="gallery-caption">Morning ritual</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <div class="gallery-visual g2">🌱</div>
+        <div class="gallery-overlay">
+          <div class="gallery-caption">Origin farms</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <div class="gallery-visual g3">❄️</div>
+        <div class="gallery-overlay">
+          <div class="gallery-caption">Cold brew lab</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-3">
+        <div class="gallery-visual g4">🔥</div>
+        <div class="gallery-overlay">
+          <div class="gallery-caption">The roast</div>
+        </div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-4">
+        <div class="gallery-visual g5">🌿</div>
+        <div class="gallery-overlay">
+          <div class="gallery-caption">Sunday sessions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="contact-info">
+      <div class="section-label reveal">Come Visit</div>
+      <h2 class="section-title reveal reveal-delay-1">We'd love to<br>hear from you.</h2>
+      <p class="reveal reveal-delay-2">Whether you're planning a visit, curious about sourcing, or just want to talk
+        coffee — drop us a note.</p>
+      <div class="contact-details reveal reveal-delay-3">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div class="contact-detail-text">
+            <h4>Address</h4>
+            <p>Bareilly,<br>Uttar Pradesh</p>
+
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div class="contact-detail-text">
+            <h4>Hours</h4>
+            <p>Mon – Fri: 7am – 7pm<br>Sat – Sun: 8am – 6pm</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div class="contact-detail-text">
+            <h4>Phone</h4>
+            <p>+91 9161525936</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div class="contact-detail-text">
+            <h4>Email</h4>
+            <p>mcainvu19@gmail.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-2">
+      <h3>Send a message</h3>
+      <div id="form-success" class="form-success">
+        <div class="success-icon">☕</div>
+        <h4>Message received!</h4>
+        <p>We'll be in touch within one business day. Thanks for reaching out.</p>
+        <button id="send-another" class="btn btn-outline" style="margin-top: 1.5rem;">Send another message</button>
+      </div>
+
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Ram" />
+            <span class="field-error" id="name-error">Please enter your name.</span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="mcainvu19@gmail.com" />
+            <span class="field-error" id="email-error">Please enter a valid email.</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="">Select a topic…</option>
+            <option>General Enquiry</option>
+            <option>Wholesale / Catering</option>
+            <option>Events</option>
+            <option>Feedback</option>
+          </select>
+          <span class="field-error" id="subject-error">Please select a subject.</span>
+
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us what's on your mind…"></textarea>
+          <span class="field-error" id="message-error">Please write a message (at least 10 chars).</span>
+        </div>
+        <button type="submit" id="form-submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+          <span class="btn-text">Send Message →</span>
+          <span class="btn-loader" style="display:none;">Sending...</span>
+        </button>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="nav-logo">Ardor<span style="color:var(--caramel);font-style:italic">.</span></a>
+        <p>Craft coffee, honest sourcing, and a space that feels like home. Find us in Bareilly, Uttar Pradesh.</p>
+
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Instagram">📸</a>
+          <a href="#" class="footer-social" aria-label="Twitter">🐦</a>
+          <a href="#" class="footer-social" aria-label="Facebook">💬</a>
+          <a href="#" class="footer-social" aria-label="TikTok">🎵</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#menu">Hot Drinks</a></li>
+          <li><a href="#menu">Cold Drinks</a></li>
+          <li><a href="#menu">Seasonal Specials</a></li>
+          <li><a href="#menu">Pastries</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">Wholesale</a></li>
+          <li><a href="#">Catering</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ardor Coffee. All rights reserved.</span>
+      <span>Made with ☕ in Bareilly, UP</span>
+
+    </div>
+  </footer>
+
+  <!-- ── FLOATING CART BUTTON ── -->
+  <button id="cart-btn" aria-label="Open Cart">
+    🛒
+    <span id="cart-count">0</span>
+  </button>
+
+  <div id="toast">Added to cart!</div>
+
+  <!-- ── CART OVERLAY ── -->
+  <div id="cart-overlay"></div>
+
+  <!-- ── CART DRAWER ── -->
+  <aside id="cart-drawer" aria-label="Shopping Cart">
+    <div class="cart-drawer-header">
+      <h2>Your Cart <span>☕</span></h2>
+      <button id="cart-close" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-drawer-body">
+      <!-- Empty state -->
+      <div id="cart-empty">
+        <div class="empty-icon">🛒</div>
+        <p>Your cart is empty.<br>Add something delicious!</p>
+        <a href="#menu" id="cart-browse-link">Browse Menu →</a>
+      </div>
+
+      <!-- Items will be injected here by JS -->
+      <ul id="cart-items-list"></ul>
+    </div>
+
+    <!-- Footer: totals + action buttons -->
+    <div id="cart-footer">
+      <div class="cart-totals">
+        <div class="cart-total-row">
+          <span class="label">Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart-total-row">
+          <span class="label">Tax (8%)</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="cart-total-row grand">
+          <span class="label">Grand Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+      <div class="cart-actions">
+        <button id="print-bill-btn">🖨 Print Bill</button>
+        <button id="clear-cart-btn">✕ Clear Cart</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── LOGIN MODAL ── -->
+  <div id="login-overlay"></div>
+  <div id="login-modal" aria-label="Login Modal">
+    <button id="login-close" aria-label="Close login modal">✕</button>
+    <div class="login-card">
+      <!-- LOGIN VIEW -->
+      <div id="login-view">
+        <div class="login-header">
+          <h2>Welcome Back<span>.</span></h2>
+          <p>Please enter your details to continue.</p>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <div class="input-with-icon">
+              <span class="input-icon">👤</span>
+              <input type="text" id="login-username" placeholder="Enter your username" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="login-password" placeholder="Enter your password" required>
+              <button type="button" id="toggle-password" class="toggle-password"
+                aria-label="Toggle password visibility">👁️</button>
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="login-remember">
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary login-submit">Sign In</button>
+        </form>
+        <div class="login-footer">
+          <p>Don't have an account? <a href="#" id="link-to-signup">Sign up</a></p>
+        </div>
+      </div>
+
+      <!-- SIGNUP VIEW (Hidden by default) -->
+      <div id="signup-view" style="display:none;">
+        <div class="login-header">
+          <h2>Join Ardor<span>.</span></h2>
+          <p>Create an account to track your orders.</p>
+        </div>
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="signup-username">Username</label>
+            <div class="input-with-icon">
+              <span class="input-icon">👤</span>
+              <input type="text" id="signup-username" placeholder="Choose a username" required minlength="3">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="signup-password" placeholder="Create a password" required minlength="4">
+              <button type="button" id="toggle-signup-password" class="toggle-password"
+                aria-label="Toggle password visibility">👁️</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary login-submit">Register</button>
+        </form>
+        <div class="login-footer">
+          <p>Already have an account? <a href="#" id="link-to-login">Sign in</a></p>
+        </div>
+      </div>
+
+      <!-- ACCOUNT VIEW (Hidden by default) -->
+      <div id="account-view" style="display:none;">
+        <div class="login-header">
+          <h2>Your Account<span>.</span></h2>
+          <p id="account-welcome">Hello, User!</p>
+        </div>
+
+        <div id="account-stats">
+          <div class="stat-box">
+            <span class="stat-value" id="total-cups">0</span>
+            <span class="stat-label">Cups Enjoyed ☕</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="total-spent">$0.00</span>
+            <span class="stat-label">Total Spent</span>
+          </div>
+        </div>
+
+        <div class="order-history">
+          <h3>Recent Orders</h3>
+          <div id="history-list">
+            <!-- History items will be injected here -->
+            <div class="history-empty">No orders found yet. Time for coffee?</div>
+          </div>
+        </div>
+
+        <div class="account-actions">
+          <button id="sales-report-btn" class="btn btn-gold"
+            style="width:100%;justify-content:center;margin-top:1rem;display:none;">📊 View Sales Report</button>
+          <button id="logout-btn" class="btn btn-outline"
+            style="width:100%;justify-content:center;margin-top:1rem;">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SALES REPORT MODAL (ADMIN ONLY) ── -->
+  <div id="sales-overlay"></div>
+  <div id="sales-modal" aria-label="Sales Report Modal">
+    <button id="sales-close" aria-label="Close sales report">✕</button>
+    <div class="sales-card">
+      <div class="login-header">
+        <h2>Sales Report<span>.</span></h2>
+        <p>Overview of shop performance.</p>
+      </div>
+
+      <div class="sales-dashboard">
+        <!-- Today -->
+        <div class="report-section">
+          <h3>Today</h3>
+          <div class="report-stats">
+            <div class="r-stat">
+              <span id="today-total">$0.00</span>
+              <p>Revenue</p>
+            </div>
+            <div class="r-stat">
+              <span id="today-count">0</span>
+              <p>Orders</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly -->
+        <div class="report-section">
+          <h3>Weekly</h3>
+          <div class="report-stats">
+            <div class="r-stat">
+              <span id="weekly-total">$0.00</span>
+              <p>Revenue</p>
+            </div>
+            <div class="r-stat">
+              <span id="weekly-count">0</span>
+              <p>Orders</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly -->
+        <div class="report-section">
+          <h3>Monthly</h3>
+          <div class="report-stats">
+            <div class="r-stat">
+              <span id="monthly-total">$0.00</span>
+              <p>Revenue</p>
+            </div>
+            <div class="r-stat">
+              <span id="monthly-count">0</span>
+              <p>Orders</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sales-transactions">
+        <h3>Recent Transactions</h3>
+        <div id="all-sales-list">
+          <!-- All transactions will be injected here -->
+          <div class="history-empty">No transactions recorded yet.</div>
+        </div>
+        <button id="sales-scroll-top" class="scroll-top-btn" aria-label="Scroll to top">↑</button>
+      </div>
+
+      <div class="report-footer">
+        <p>Data refreshed automatically on checkout.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
