@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Ardor Coffee</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-page">
+  <nav id="navbar" class="scrolled auth-navbar">
+    <a href="index.html" class="nav-logo">Ardor<span>.</span></a>
+    <div class="auth-nav-actions">
+      <a href="index.html" class="btn btn-outline auth-back-link">← Back to Shop</a>
+      <button id="theme-toggle" aria-label="Toggle dark mode">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="auth-wrapper">
+    <div class="auth-container">
+      <div class="auth-side-panel">
+        <div class="hero-eyebrow">Specialty Coffee Co.</div>
+        <h1>Welcome back to your daily <em>ritual.</em></h1>
+        <p>Sign in to print bills, view your past orders, and track every handcrafted cup at Ardor.</p>
+        <div class="auth-side-badges">
+          <span>☕ Freshly Roasted</span>
+          <span>🧾 Instant Digital Bills</span>
+          <span>📜 Order History</span>
+        </div>
+      </div>
+
+      <div class="auth-card-panel login-card">
+        <div id="already-logged-in" class="auth-already-box" style="display:none;">
+          <p>You are currently signed in as <strong id="current-user-label">User</strong>.</p>
+          <div class="auth-already-actions">
+            <a href="index.html" class="btn btn-primary">Go to Shop</a>
+            <button type="button" id="page-signout-btn" class="btn btn-outline">Sign Out</button>
+          </div>
+        </div>
+
+        <div class="login-header">
+          <h2>Welcome Back<span>.</span></h2>
+          <p>Enter your username or email to sign in.</p>
+        </div>
+
+        <div id="auth-feedback" class="auth-feedback" style="display:none;"></div>
+
+        <form id="login-page-form" novalidate>
+          <div class="form-group">
+            <label for="login-username">Username or Email</label>
+            <div class="input-with-icon">
+              <span class="input-icon">👤</span>
+              <input type="text" id="login-username" placeholder="Enter username or email" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="login-password" placeholder="Enter your password" required />
+              <button type="button" id="toggle-password" class="toggle-password"
+                aria-label="Toggle password visibility">👁️</button>
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="login-remember" />
+              <span>Remember me</span>
+            </label>
+            <a href="signup.html" class="forgot-link">Need an account?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary login-submit">Sign In</button>
+        </form>
+
+        <div class="login-footer">
+          <p>Don't have an account? <a href="signup.html">Create one now</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+</body>
+
+</html>
